@@ -1,0 +1,16 @@
+{
+  "cash": 1.0,
+  "cash_instrument": "SHY",
+  "ex_ante_vol": 0.12824069618191286,
+  "execute_at": "next open",
+  "generated_at": "2026-12-04T16:53:25Z",
+  "long_only": true,
+  "lookback_days": 126,
+  "no_leverage": true,
+  "scale": 0.779783664447262,
+  "signal_date": 20261127,
+  "signal_date_iso": "2026-11-27",
+  "strategy": "NekoTrend 80/10/10",
+  "vol_target": 0.1,
+  "weights": {}
+}

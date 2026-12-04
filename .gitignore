@@ -1,0 +1,33 @@
+# Rust build artifacts
+/target/
+
+# Secrets — never commit
+.env
+.env.*
+!.env.example
+
+# Python research cache
+__pycache__/
+*.pyc
+
+# Temporary and backup files
+*.tmp
+*.temp
+*.bak
+*~
+
+# Editor / IDE files
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# NOTE: Cargo.lock is intentionally tracked (this is a binary crate).
+# NOTE: reports/ contains results and is intentionally tracked, including reports/*.json.
+
+# Generated debug artefacts
+reports/sealed_fixed/
+reports/*.log
+reports/*.tmp
+.nextest-tools/
