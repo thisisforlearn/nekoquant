@@ -52,6 +52,56 @@ impl StrategyParams {
         }
     }
 
+    /// NekoGlobal: a **new**, separate global-tactical book. NekoTrend 80/10/10
+    /// is left untouched. Round weights chosen a priori from published
+    /// trend/risk-diversification rationale, not tuned on the sealed window.
+    ///
+    /// 9 equal sleeves (SPY QQQ EFA EEM TLT IEF GLD BTC ETH), 252-day
+    /// time-series momentum, 10% annualised volatility ceiling, SHY cash,
+    /// no leverage. This is not claimed to pass; it is evaluated honestly.
+    pub fn neko_global() -> Self {
+        let tickers = [
+            "SPY", "QQQ", "EFA", "EEM", "TLT", "IEF", "GLD", "BTC", "ETH",
+        ];
+        let w = 1.0 / tickers.len() as f64;
+        Self {
+            name: "NekoGlobal equal-weight trend".to_string(),
+            sleeves: tickers
+                .iter()
+                .map(|t| Sleeve {
+                    ticker: t.to_string(),
+                    weight: w,
+                })
+                .collect(),
+            lookback: 252,
+            vol_target: 0.10,
+            vol_lookback: 20,
+            cash: "SHY".to_string(),
+        }
+    }
+
+    /// NekoGlobalCore: the same NekoGlobal idea without crypto, for robustness.
+    /// This is a separate book, not a replacement for NekoTrend or NekoGlobal.
+    /// Fixed a priori from published rationale; not tuned on any sealed window.
+    pub fn neko_global_core() -> Self {
+        let tickers = ["SPY", "QQQ", "EFA", "EEM", "TLT", "IEF", "GLD"];
+        let w = 1.0 / tickers.len() as f64;
+        Self {
+            name: "NekoGlobalCore equal-weight trend".to_string(),
+            sleeves: tickers
+                .iter()
+                .map(|t| Sleeve {
+                    ticker: t.to_string(),
+                    weight: w,
+                })
+                .collect(),
+            lookback: 252,
+            vol_target: 0.10,
+            vol_lookback: 20,
+            cash: "SHY".to_string(),
+        }
+    }
+
     /// The diversified pre-registered book that failed the 2016–2026 holdout.
     /// Kept in the engine so the negative result is reproducible.
     pub fn diversified_failed() -> Self {
