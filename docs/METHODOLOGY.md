@@ -225,8 +225,7 @@ before buys. Notional market orders are used; crypto pairs are `BTC/USD` and `ET
 with `time_in_force=gtc`. The command is a dry run without `--execute`.
 
 No code path can short, lever, or route to a live endpoint. The endpoint is parsed
-and must be exactly `https://paper-api.alpaca.markets`; `APCA_ALLOW_LIVE` is not a
-supported escape hatch.
+and must be exactly `https://paper-api.alpaca.markets`.
 
 ---
 

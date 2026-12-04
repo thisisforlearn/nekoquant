@@ -1,11 +1,11 @@
 # NekoQuant — backtest report
 
-**Generated:** 2026-12-04T16:53:05Z  
+**Generated:** 2026-12-04T17:09:15Z  
 **Archive:** `data-stocks-read-only-not-delete-anything`  
 **Version:** 0.1.0  
 **Research status:** POST-HOC HOLDOUT + SEALED + WALK-FORWARD
 
-**Overall verdict:** FAIL ? strict three-metric contract requires higher CAGR, higher Sharpe and smaller max drawdown than SPY, with max drawdown <= 40%. This verdict uses only the expanding walk-forward and the pre-seal re-selected sealed run; the fixed-sealed and 2016-2026 post-hoc numbers are reported separately. The post-hoc headline cannot turn the overall verdict into PASS.
+**Overall verdict:** FAIL — strict three-metric contract requires higher CAGR, higher Sharpe and smaller max drawdown than SPY, with max drawdown <= 40%. This verdict uses only the expanding walk-forward and the pre-seal re-selected sealed run; the fixed-sealed and 2016-2026 post-hoc numbers are reported separately. The post-hoc headline cannot turn the overall verdict into PASS.
 
 **Post-hoc 2016-2026 holdout:** PASS
 
@@ -85,7 +85,7 @@ The headline configuration **NekoTrend 80/10/10** is evaluated without re-select
 
 Trials 192; Deflated Sharpe 0.878. Verdict: **FAIL**.
 
-### Re-selection sensitivity (negative)
+### Re-selection sensitivity
 
 A grid search on the same pre-seal data chose **WF q80/b10/e10 lb126 vt0**. On the sealed window it produced:
 
@@ -97,7 +97,7 @@ A grid search on the same pre-seal data chose **WF q80/b10/e10 lb126 vt0**. On t
 
 This fragility is why the sealed result is not treated as a clean pass.
 
-## Pre-registered diversified book (negative control)
+## Pre-registered diversified book (fixed control)
 
 | Metric | Diversified trend | SPY |
 |---|---:|---:|
@@ -105,7 +105,7 @@ This fragility is why the sealed result is not treated as a clean pass.
 | Sharpe | 1.064 | 0.940 |
 | maxDD | 14.99% | 23.31% |
 
-Verdict: **FAIL**. This book was fixed before the holdout and is reported honestly as a failure.
+Verdict: **FAIL**. This book was fixed before the holdout.
 
 ## Bootstrap uncertainty
 

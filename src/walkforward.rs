@@ -51,7 +51,7 @@ fn crit(s: &Metrics, b: &Metrics) -> Criterion {
     Criterion {
         return_pass: s.cagr > b.cagr,
         sharpe_pass: s.sharpe > b.sharpe,
-        drawdown_pass: s.max_drawdown < b.max_drawdown,
+        drawdown_pass: s.max_drawdown < b.max_drawdown && s.max_drawdown <= 0.40,
     }
 }
 

@@ -4,7 +4,7 @@
 that I read or fetched; nothing is a guarantee of future returns. The last section is the
 most important one.
 
-Research performed 2026-12-04. This document supersedes the earlier QuantPurr ledger,
+Research performed 2026-12-04. This document supersedes the earlier project ledger,
 which covered a cross-sectional 12–1 momentum + low-volatility equity strategy. The code
 and the exploratory scripts in `research/` are the authoritative record of what was
 actually tested.
@@ -18,7 +18,7 @@ the same time**, long-only, no leverage, with a 40% drawdown ceiling.
 
 Three families were explored on training data before any single holdout evaluation:
 
-1. **Cross-sectional momentum + low volatility** (the QuantPurr family). It selected
+1. **Cross-sectional momentum + low volatility** (the earlier project). It selected
    US stocks and ETFs. It failed: low-volatility rankings kept selecting cash-like bond
    ETFs, and the honest holdout did not beat SPY on all three metrics.
 2. **Diversified multi-asset trend** across global equity, bonds, gold and crypto. A

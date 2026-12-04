@@ -6,7 +6,7 @@ interpretations are labelled **inference**.
 
 NekoQuant uses a 10-instrument universe from this archive: `SPY, QQQ, EFA, EEM, TLT, IEF,
 GLD, BTC, ETH, SHY`. The stock cross-section described below is retained because it was
-used by the earlier QuantPurr study and because it documents the archive's hazards.
+used by the earlier project and because it documents the archive's hazards.
 
 ## 0. Crypto and ticker collisions (measured)
 

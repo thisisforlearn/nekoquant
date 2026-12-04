@@ -115,8 +115,7 @@ impl PaperClient {
     /// process environment. Panics are avoided: a missing key is a clear error.
     ///
     /// The endpoint is restricted to the paper host. This project deliberately
-    /// has no live-trading path: an `APCA_ALLOW_LIVE=1` environment variable is
-    /// not enough to send real orders.
+    /// has no live-trading path; no environment variable can enable real orders.
     pub fn from_env() -> Result<Self> {
         // Only the current directory, never a parent directory that the user
         // may not control. Existing process environment still wins.

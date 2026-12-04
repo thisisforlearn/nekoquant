@@ -9,4 +9,5 @@ if (-not (Test-Path $bin)) {
     cargo build --release
     Pop-Location
 }
-& $bin signals --out (Join-Path $root "reports")
+$archive = if ($env:NEKOQUANT_ARCHIVE) { $env:NEKOQUANT_ARCHIVE } else { Join-Path $root "data" }
+& $bin signals --data $archive --out (Join-Path $root "reports")

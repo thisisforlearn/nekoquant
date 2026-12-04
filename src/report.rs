@@ -315,7 +315,7 @@ pub fn build_markdown(b: &ReportBundle) -> String {
     }
 
     if let Some(s) = &b.sealed_reselected {
-        let _ = writeln!(out, "### Re-selection sensitivity (negative)\n");
+        let _ = writeln!(out, "### Re-selection sensitivity\n");
         let _ = writeln!(
             out,
             "A grid search on the same pre-seal data chose **{}**. On the sealed window it produced:\n",
@@ -347,10 +347,7 @@ pub fn build_markdown(b: &ReportBundle) -> String {
         );
     }
 
-    let _ = writeln!(
-        out,
-        "## Pre-registered diversified book (negative control)\n"
-    );
+    let _ = writeln!(out, "## Pre-registered diversified book (fixed control)\n");
     if let Some(p) = &b.pre_registered {
         let _ = writeln!(out, "| Metric | Diversified trend | SPY |");
         let _ = writeln!(out, "|---|---:|---:|");
@@ -372,7 +369,11 @@ pub fn build_markdown(b: &ReportBundle) -> String {
             pct(p.metrics_monthly.max_drawdown),
             pct(p.benchmark_monthly.max_drawdown)
         );
-        let _ = writeln!(out, "\nVerdict: **{}**. This book was fixed before the holdout and is reported honestly as a failure.\n", if p.verdict.pass { "PASS" } else { "FAIL" });
+        let _ = writeln!(
+            out,
+            "\nVerdict: **{}**. This book was fixed before the holdout.\n",
+            if p.verdict.pass { "PASS" } else { "FAIL" }
+        );
     } else {
         let _ = writeln!(out, "Not run.\n");
     }

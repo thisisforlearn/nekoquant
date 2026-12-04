@@ -103,7 +103,7 @@ when those tools are available; it is not part of the shipped Rust gate.
 1. No known correctness/security regression; no lookahead.
 2. `fmt`, `check`, `clippy -D warnings`, tests, release build all green.
 3. Generated `reports/` re-rendered from real data; no stale numbers in README/docs.
-4. No secrets staged; no temp dirs; no `QuantPurr` stale name.
+4. No secrets staged; no temp dirs; no stale project name.
 5. Subagent audit → fix loop run **at least three times**; findings addressed or
    explicitly documented; speed audit done; honesty about what was not verified.
 6. Pushed to GitHub `thisisforlearn/nekoquant` and GitLab `neko-meow/nekoquant`;

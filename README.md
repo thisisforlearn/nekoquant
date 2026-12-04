@@ -2,7 +2,7 @@
 
 **Long-only, no-leverage, multi-asset trend research and paper trading — in Rust.**
 
-NekoQuant is the successor to QuantPurr. It tests one honest question: can a simple
+NekoQuant tests one honest question: can a simple
 time-series-momentum book across a global index, bonds and crypto beat SPY on **CAGR,
 Sharpe and maximum drawdown at the same time**? The engine reports the result it gets,
 not the result that would look good.
@@ -10,8 +10,10 @@ not the result that would look good.
 > **Overall verdict: FAIL.** The strict three-metric contract is **not** met on untouched
 > out-of-sample evidence. The 2016–2026 window passes, but that window is post-hoc: the
 > weights were chosen after seeing it. The expanding walk-forward misses the SPY drawdown
-> bar (30.22% vs 23.31%) and the fixed book misses the sealed-window return bar
-> (10.49% vs 10.98%). The 40% hard risk cap is respected. Full evidence is in
+> bar (30.22% vs 23.31%) and the pre-seal re-selected sealed run misses all three
+> sealed metrics (7.15% / 0.543 / 9.68% vs SPY 10.98% / 0.923 / 6.96%). The fixed sealed
+> book is shown separately and is not treated as parameter-clean. The 40% hard risk cap
+> is respected. Full evidence is in
 > [`reports/RESULTS.md`](reports/RESULTS.md).
 
 ## Strategy: NekoTrend 80/10/10
@@ -165,8 +167,8 @@ report. Copy `.env.example` to `.env` and fill in your **paper** keys.
 cargo run --release -- paper account
 cargo run --release -- paper positions
 cargo run --release -- paper orders --status all
-cargo run --release -- paper rebalance            # dry run
-cargo run --release -- paper rebalance --execute  # sends paper orders
+cargo run --release -- paper rebalance --data <archive>            # dry run
+cargo run --release -- paper rebalance --execute --data <archive>  # sends paper orders
 cargo run --release -- paper cancel-all
 ```
 

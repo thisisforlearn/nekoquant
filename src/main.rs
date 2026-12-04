@@ -20,7 +20,7 @@ use std::fs;
 use std::path::PathBuf;
 use std::time::{Instant, SystemTime, UNIX_EPOCH};
 
-const DEFAULT_DATA: &str = "D:\\data-stocks-read-only-not-delete-anything";
+const DEFAULT_DATA: &str = "data";
 
 /// Union of the failed pre-registered book and the post-hoc trend family.
 const UNIVERSE: &[&str] = &[
@@ -36,7 +36,7 @@ const UNIVERSE: &[&str] = &[
 )]
 struct Cli {
     /// Root of the read-only Stooq-format archive.
-    #[arg(long, global = true, default_value = DEFAULT_DATA)]
+    #[arg(long, global = true, default_value = DEFAULT_DATA, env = "NEKOQUANT_ARCHIVE")]
     data: PathBuf,
     /// Directory for reports, JSON and the dashboard.
     #[arg(long, global = true, default_value = "reports")]
@@ -255,7 +255,7 @@ fn overall_verdict_text(
     );
     let verdict = if wf_ok && sealed_ok { "PASS" } else { "FAIL" };
     format!(
-        "{verdict} ? strict three-metric contract requires higher CAGR, higher Sharpe and smaller max drawdown than SPY, with max drawdown <= 40%. This verdict uses only the expanding walk-forward and the pre-seal re-selected sealed run; the fixed-sealed and 2016-2026 post-hoc numbers are reported separately. The post-hoc headline cannot turn the overall verdict into PASS."
+        "{verdict} — strict three-metric contract requires higher CAGR, higher Sharpe and smaller max drawdown than SPY, with max drawdown <= 40%. This verdict uses only the expanding walk-forward and the pre-seal re-selected sealed run; the fixed-sealed and 2016-2026 post-hoc numbers are reported separately. The post-hoc headline cannot turn the overall verdict into PASS."
     )
 }
 

@@ -9,6 +9,7 @@ if (-not (Test-Path $bin)) {
     cargo build --release
     Pop-Location
 }
-$args = @("paper", "rebalance")
+$archive = if ($env:NEKOQUANT_ARCHIVE) { $env:NEKOQUANT_ARCHIVE } else { Join-Path $root "data" }
+$args = @("paper", "rebalance", "--data", $archive)
 if ($Execute) { $args += "--execute" }
 & $bin @args

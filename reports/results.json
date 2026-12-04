@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-04T16:53:05Z",
+  "generated_at": "2026-12-04T17:09:15Z",
   "archive": "data-stocks-read-only-not-delete-anything",
   "version": "0.1.0",
-  "overall_verdict": "FAIL ? strict three-metric contract requires higher CAGR, higher Sharpe and smaller max drawdown than SPY, with max drawdown <= 40%. This verdict uses only the expanding walk-forward and the pre-seal re-selected sealed run; the fixed-sealed and 2016-2026 post-hoc numbers are reported separately. The post-hoc headline cannot turn the overall verdict into PASS.",
+  "overall_verdict": "FAIL — strict three-metric contract requires higher CAGR, higher Sharpe and smaller max drawdown than SPY, with max drawdown <= 40%. This verdict uses only the expanding walk-forward and the pre-seal re-selected sealed run; the fixed-sealed and 2016-2026 post-hoc numbers are reported separately. The post-hoc headline cannot turn the overall verdict into PASS.",
   "research_status": "POST-HOC HOLDOUT + SEALED + WALK-FORWARD",
   "research_note": "The headline 2016-2026 comparison is post-hoc: the 80/10/10 QQQ/BTC/ETH weights were chosen after exploring that window. A fixed sealed window is not re-selected inside this run, but those parameters are not proven pre-registered before it. The genuinely re-selected-on-pre-seal sealed run and the expanding walk-forward are the cleaner checks; read all evidence before believing anything.",
   "backtest": {
